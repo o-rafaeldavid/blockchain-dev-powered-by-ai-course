@@ -2,7 +2,7 @@
   "1/SimpleStorage.sol": {
     "__sources__": {
       "1/SimpleStorage.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\n\r\ncontract SimpleStorage {\r\n    uint256 public favoriteNumber;\r\n\r\n    function store(uint256 _favoriteNumber) public returns(uint256) {\r\n        favoriteNumber = _favoriteNumber;\r\n    }\r\n\r\n    function retrieve() public view returns(uint256){\r\n        return favoriteNumber;\r\n    }\r\n}",
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\n\r\ncontract SimpleStorage {\r\n    mapping(string => uint256) public nameToFavoriteNumber;\r\n\r\n    \r\n    function addPerson(string calldata _name, uint256 _favoriteNumber) public {\r\n        nameToFavoriteNumber[_name] = _favoriteNumber;\r\n    }\r\n}",
         "file": "1/SimpleStorage.sol"
       }
     }
