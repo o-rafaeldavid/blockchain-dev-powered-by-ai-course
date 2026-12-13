@@ -56,7 +56,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"1/SimpleStorage.sol": "SimpleStorage"
+			"SimpleStorage.sol": "SimpleStorage"
 		},
 		"evmVersion": "paris",
 		"libraries": {},
@@ -70,7 +70,7 @@
 		"remappings": []
 	},
 	"sources": {
-		"1/SimpleStorage.sol": {
+		"SimpleStorage.sol": {
 			"keccak256": "0xf0ba815f841f35a39f0a09ed3822e5ff59ce058e1847279b7e28470696b8e340",
 			"license": "MIT",
 			"urls": [
