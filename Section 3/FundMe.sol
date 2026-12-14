@@ -10,24 +10,46 @@ import {PriceConverter}from "./PriceConverter.sol";
 contract FundMe {
     using PriceConverter for uint256;
     uint256 public minUsd = 1 * 1e16; // 1cent
+    address[] public funders;
     mapping(address => uint256) public addressToAmountFunded;
 
     function fund() public payable {
         require(msg.value.getConversionRate() >= minUsd, "not enough ETH");
         addressToAmountFunded[msg.sender] = addressToAmountFunded[msg.sender] + msg.value;
+        funders.push(msg.sender);
 
         // on revert: undo any actions that have been dun preveosly,
         // and send remaining gas back
     }
 
-    function withdraw(uint256) public{
-        
+    function withdrawAll() public {
+        for(uint256 funderIndex = 0; funderIndex < funders.length; funderIndex++){
+            address funder = funders[funderIndex];
+            addressToAmountFunded[funder] = 0;
+        }
+
+        funders = new address[](0);
+
+        // transfer
+        // ~2300 gas | on error: throws error
+        // payable(msg.sender).transfer(address(this).balance);
+
+        // send
+        // ~2300 gas | returns bool
+        // bool sendSuccess = payable(msg.sender).send(address(this).balance);
+        // require(sendSuccess, "Send failed");
+
+        // call
+        // forward all gas or set gas | returns bool
+        // can call any function inside the blockchain without requiring the ABI (string)
+        // IS THE RECOMMENDED WAY
+        (bool callSuccess, /* bytes memory dataReturned */) = payable(msg.sender).call{
+            value: address(this).balance
+        }("");
+        require(callSuccess, "Call failed");
     }
 
     function getDeposited() public view returns(uint256) {
         return addressToAmountFunded[msg.sender];
     }
- 
-
- 
 }

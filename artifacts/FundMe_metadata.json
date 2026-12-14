@@ -32,6 +32,25 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "funders",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "getDeposited",
 				"outputs": [
@@ -58,14 +77,8 @@
 				"type": "function"
 			},
 			{
-				"inputs": [
-					{
-						"internalType": "uint256",
-						"name": "",
-						"type": "uint256"
-					}
-				],
-				"name": "withdraw",
+				"inputs": [],
+				"name": "withdrawAll",
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
@@ -107,11 +120,11 @@
 			]
 		},
 		"Section 3/FundMe.sol": {
-			"keccak256": "0x9d41c73770b09101c0d28865024a1de3126dd4b24b8174702b60b2219dca5e66",
+			"keccak256": "0xa4a52f635cd1585b75c8081bb8bd3f224cf54f24adc8abca7f97f54f0ae4bbb7",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://3a8ad9b3b6e1c344ecdfa7a87e3fb71280bdefe4640a354f851b1acc3329af72",
-				"dweb:/ipfs/QmV8vNwvzAtq4gA6JeaG52Nxx3EeZm1LahfvoVELktA6ud"
+				"bzz-raw://3129750369f6f51340a9dea301d97dfd1f73a7d1e6737a66b7661ee1bdb58e8d",
+				"dweb:/ipfs/Qmf5tzLu9C3zLsiwfvgEr4cYAWKRCzj2VuCahxKKWSGdbU"
 			]
 		},
 		"Section 3/PriceConverter.sol": {
