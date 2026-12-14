@@ -4,7 +4,21 @@
 	},
 	"language": "Solidity",
 	"output": {
-		"abi": [],
+		"abi": [
+			{
+				"inputs": [],
+				"name": "getPrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
 		"devdoc": {
 			"kind": "dev",
 			"methods": {},
@@ -32,12 +46,20 @@
 		"remappings": []
 	},
 	"sources": {
-		"Section 3/PriceConverter.sol": {
-			"keccak256": "0x2ceda58445318e5dbc612cabb8a49686b60876545d5d67804fe50a5f8f11198f",
+		"@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": {
+			"keccak256": "0x257a8d28fa83d3d942547c8e129ef465e4b5f3f31171e7be4739a4c98da6b4f0",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://b81733a32908146fcc7462eeffa67910920cda01b147f8ae45e67bec023b1f51",
-				"dweb:/ipfs/QmWVZXCFBZXwPZztXzakUjZUpC2nzRP1JvXSAPFhGxoY84"
+				"bzz-raw://6d39e11b1dc7b9b8ccdabbc9be442ab7cda4a81c748f57e316dcb1bcb4a28bf9",
+				"dweb:/ipfs/QmaG6vz6W6iEUBsbHSBob5mdcitYxWjoygxREHpsJHfWrS"
+			]
+		},
+		"Section 3/PriceConverter.sol": {
+			"keccak256": "0x317d72f5e977165749dda43458ff099869f5305f1fd5266b47ba19775359600e",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://941ddc1037bebf535f029a316daf37c86dbdde9702a5a3a3f99a43ea0d6933f3",
+				"dweb:/ipfs/QmNQMcpcDKEDT5gTibhAgmNxEXjK6iAMyvugPUiDRKmSXf"
 			]
 		}
 	},
