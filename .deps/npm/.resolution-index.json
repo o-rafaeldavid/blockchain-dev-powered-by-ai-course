@@ -11,11 +11,11 @@
     "./SimpleStorage.sol": "SimpleStorage.sol",
     "__sources__": {
       "StorageFactory.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\nimport \"./SimpleStorage.sol\";\r\n\r\ncontract StorageFactory {\r\n    SimpleStorage public simpleStorage;\r\n\r\n    function createSimpleStorageContract() public {\r\n        simpleStorage = new SimpleStorage();\r\n    }\r\n}",
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\nimport { SimpleStorage } from \"./SimpleStorage.sol\";\r\n\r\ncontract StorageFactory {\r\n    SimpleStorage[] public listSimpleStorage;\r\n\r\n    function createSimpleStorageContract() public {\r\n        listSimpleStorage.push(new SimpleStorage());\r\n    }\r\n\r\n    function sfStore(\r\n        uint256 _simpleStorageIndex,\r\n        uint256 _newSimpleStorageNumber,\r\n        string calldata _newSimpleStorageName\r\n    ) public {\r\n        SimpleStorage mySimpleStorage = listSimpleStorage[_simpleStorageIndex];\r\n        mySimpleStorage.addPerson(\r\n            _newSimpleStorageName, \r\n            _newSimpleStorageNumber\r\n        );\r\n    }\r\n\r\n    function sfGet (\r\n        uint256 _simpleStorageIndex,\r\n        string calldata _newSimpleStorageName\r\n    ) public view returns(uint256){\r\n        SimpleStorage mySimpleStorage = listSimpleStorage[_simpleStorageIndex];\r\n        \r\n        return mySimpleStorage.getFavoriteByName(_newSimpleStorageName);\r\n    }\r\n\r\n    function getLength() public view returns(uint256) {\r\n        return listSimpleStorage.length;\r\n    }\r\n}",
         "file": "StorageFactory.sol"
       },
       "SimpleStorage.sol": {
-        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\n\r\ncontract SimpleStorage {\r\n    mapping(string => uint256) public nameToFavoriteNumber;\r\n\r\n    \r\n    function addPerson(string calldata _name, uint256 _favoriteNumber) public {\r\n        nameToFavoriteNumber[_name] = _favoriteNumber;\r\n    }\r\n}",
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\n\r\ncontract SimpleStorage {\r\n    mapping(string => uint256) public nameToFavoriteNumber;\r\n    mapping(string => bool) public exists;\r\n    \r\n    function addPerson(string calldata _name, uint256 _favoriteNumber) public {\r\n        nameToFavoriteNumber[_name] = _favoriteNumber;\r\n        exists[_name] = true;\r\n    }\r\n\r\n    function getFavoriteByName(string calldata _name) public view returns(uint256){\r\n        require(exists[_name], \"Person not found\");\r\n        return nameToFavoriteNumber[_name];\r\n    }\r\n}",
         "file": "SimpleStorage.sol"
       }
     }

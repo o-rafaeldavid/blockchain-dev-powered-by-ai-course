@@ -31,6 +31,44 @@
 						"type": "string"
 					}
 				],
+				"name": "exists",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_name",
+						"type": "string"
+					}
+				],
+				"name": "getFavoriteByName",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "",
+						"type": "string"
+					}
+				],
 				"name": "nameToFavoriteNumber",
 				"outputs": [
 					{
@@ -71,11 +109,11 @@
 	},
 	"sources": {
 		"SimpleStorage.sol": {
-			"keccak256": "0xf0ba815f841f35a39f0a09ed3822e5ff59ce058e1847279b7e28470696b8e340",
+			"keccak256": "0x036c5787d3ccf852216d13d5f210b819041c5e02f75fb70c2a79b896f8053361",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://b7fa94cbcd9d23f8897e2039ef2019956938f827c8f582f8fdd3e88e33a6c6d3",
-				"dweb:/ipfs/QmVCX2X1fWW3LpQSYhSU8nG7aJBCqZcm7HpaLSkBMDSf1y"
+				"bzz-raw://fc178bbd7f3f5364eeb1c44a2cf883b3852443d2ffd037efe06b25b806f2f366",
+				"dweb:/ipfs/QmZ5MPmZL6sJRGnbCaVFuvJrwC9rXHN198fcmNNCJD4166"
 			]
 		}
 	},
