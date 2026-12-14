@@ -54,9 +54,6 @@
       }
     }
   },
-  "Section 3/PriceConverter.sol": {
-    "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": ".deps/npm/@chainlink/contracts@2.0.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol"
-  },
   "Section 3/FundMe.sol": {
     "./PriceConverter.sol": "Section 3/PriceConverter.sol",
     "__sources__": {
@@ -71,6 +68,27 @@
       "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": {
         "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\n// solhint-disable-next-line interface-starts-with-i\ninterface AggregatorV3Interface {\n  function decimals() external view returns (uint8);\n\n  function description() external view returns (string memory);\n\n  function version() external view returns (uint256);\n\n  function getRoundData(\n    uint80 _roundId\n  ) external view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\n\n  function latestRoundData()\n    external\n    view\n    returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\n}\n",
         "file": "@chainlink/contracts@2.0.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol"
+      }
+    }
+  },
+  "Section 3/PriceConverter.sol": {
+    "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": ".deps/npm/@chainlink/contracts@2.0.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol",
+    "__sources__": {
+      "Section 3/PriceConverter.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\nimport { AggregatorV3Interface } from \"@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol\";\r\n\r\nlibrary PriceConverter {\r\n    function getPrice() public view returns(uint256) {\r\n        AggregatorV3Interface priceFeed = AggregatorV3Interface(0x694AA1769357215DE4FAC081bf1f309aDC325306);\r\n        (, int256 answer,,,) = priceFeed.latestRoundData();\r\n        return uint256(answer * 1e10);\r\n    }\r\n\r\n    function getConversionRate(uint256 ethAmount) internal view returns(uint256){\r\n        uint256 ethPrice = getPrice();\r\n        uint256 ethAmountInUSD = (ethPrice * ethAmount) / 1e18;\r\n\r\n        return ethAmountInUSD;\r\n    }\r\n\r\n    function getVersion() internal view returns (uint256){\r\n        return AggregatorV3Interface(0x694AA1769357215DE4FAC081bf1f309aDC325306).version();\r\n    }\r\n}",
+        "file": "Section 3/PriceConverter.sol"
+      },
+      "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\n// solhint-disable-next-line interface-starts-with-i\ninterface AggregatorV3Interface {\n  function decimals() external view returns (uint8);\n\n  function description() external view returns (string memory);\n\n  function version() external view returns (uint256);\n\n  function getRoundData(\n    uint80 _roundId\n  ) external view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\n\n  function latestRoundData()\n    external\n    view\n    returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);\n}\n",
+        "file": "@chainlink/contracts@2.0.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol"
+      }
+    }
+  },
+  "Section 3/SafeMathTester.sol": {
+    "__sources__": {
+      "Section 3/SafeMathTester.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\n\r\ncontract SafeMathTester {\r\n    uint8 public bigNumber = 255;\r\n\r\n    function add() public {\r\n        bigNumber = bigNumber + 1 ;\r\n    }\r\n}",
+        "file": "Section 3/SafeMathTester.sol"
       }
     }
   }
