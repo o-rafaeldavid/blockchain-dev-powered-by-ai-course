@@ -18,13 +18,32 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "ethAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "getConversionRate",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "getPrice",
 				"outputs": [
 					{
-						"internalType": "int256",
+						"internalType": "uint256",
 						"name": "",
-						"type": "int256"
+						"type": "uint256"
 					}
 				],
 				"stateMutability": "view",
@@ -80,11 +99,11 @@
 			]
 		},
 		"Section 3/FundMe.sol": {
-			"keccak256": "0xc06072a985633d13de0a14c8aad63d32ef71b37590d2c8c3d11ca0c0dc95cb79",
+			"keccak256": "0xd70ffa6cd34f0cea24c2da06b411f361824b0a1143d634c22537573d3d49c2c4",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://fb74f9fe1c89702ece8e72cc0f19d7e6fe749808b041ffd764d91304c3f76ec7",
-				"dweb:/ipfs/QmWnKD7vcBCiAmmSiUNB3YpTPcRLBLA6uHrr2bKiefcJdN"
+				"bzz-raw://f0a633e6955d6c5a4dba1f6eba033b80f6f21e1990af9ba8ac5ec00af24a0463",
+				"dweb:/ipfs/QmY3Lxe19hjHhGdaMk6tqcm2moj6m9NWBMXdDEKMNvuyjb"
 			]
 		}
 	},
