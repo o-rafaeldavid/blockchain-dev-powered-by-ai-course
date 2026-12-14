@@ -13,6 +13,12 @@ contract FundMe {
     address[] public funders;
     mapping(address => uint256) public addressToAmountFunded;
 
+    address public owner;
+
+    constructor() {
+        owner = msg.sender;
+    }
+
     function fund() public payable {
         require(msg.value.getConversionRate() >= minUsd, "not enough ETH");
         addressToAmountFunded[msg.sender] = addressToAmountFunded[msg.sender] + msg.value;
@@ -22,7 +28,7 @@ contract FundMe {
         // and send remaining gas back
     }
 
-    function withdrawAll() public {
+    function withdrawAll() public onlyOwner {
         for(uint256 funderIndex = 0; funderIndex < funders.length; funderIndex++){
             address funder = funders[funderIndex];
             addressToAmountFunded[funder] = 0;
@@ -51,5 +57,10 @@ contract FundMe {
 
     function getDeposited() public view returns(uint256) {
         return addressToAmountFunded[msg.sender];
+    }
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Must be owner!");
+        _;
     }
 }
