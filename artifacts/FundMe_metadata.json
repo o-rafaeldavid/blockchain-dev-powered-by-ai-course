@@ -11,6 +11,25 @@
 				"type": "constructor"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "addressToAmountFunded",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "fund",
 				"outputs": [],
@@ -38,7 +57,33 @@
 			},
 			{
 				"inputs": [],
+				"name": "getDeposited",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
 				"name": "getPrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "minUsd",
 				"outputs": [
 					{
 						"internalType": "uint256",
@@ -99,11 +144,11 @@
 			]
 		},
 		"Section 3/FundMe.sol": {
-			"keccak256": "0xd70ffa6cd34f0cea24c2da06b411f361824b0a1143d634c22537573d3d49c2c4",
+			"keccak256": "0x1a0b66f84417c25e899f415c6e85894acf191b24ba182eec1dc08e58c1852ba2",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://f0a633e6955d6c5a4dba1f6eba033b80f6f21e1990af9ba8ac5ec00af24a0463",
-				"dweb:/ipfs/QmY3Lxe19hjHhGdaMk6tqcm2moj6m9NWBMXdDEKMNvuyjb"
+				"bzz-raw://f184c2e043e35f3f5977988cb05cc4442e80f4ba7ad551d7b9a507005284abf9",
+				"dweb:/ipfs/QmV8GBa7J7yZJRFBk2cRGTJJSAJDktGvgXcN79MN6RNa3d"
 			]
 		}
 	},

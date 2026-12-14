@@ -7,8 +7,9 @@ pragma solidity 0.8.18;
 import { AggregatorV3Interface } from "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol";
 
 contract FundMe {
-    uint256 minUsd = 10 * 1e18;
+    uint256 public minUsd = 1 * 1e16; // 1cent
     AggregatorV3Interface priceFeed;
+    mapping(address => uint256) public addressToAmountFunded;
 
     constructor() {
         priceFeed = AggregatorV3Interface(0x694AA1769357215DE4FAC081bf1f309aDC325306);
@@ -16,6 +17,7 @@ contract FundMe {
 
     function fund() public payable {
         require(getConversionRate(msg.value) >= minUsd, "not enough ETH");
+        addressToAmountFunded[msg.sender] = addressToAmountFunded[msg.sender] + msg.value;
 
         // on revert: undo any actions that have been dun preveosly,
         // and send remaining gas back
@@ -23,6 +25,10 @@ contract FundMe {
 
     function withdraw(uint256) public{
         
+    }
+
+    function getDeposited() public view returns(uint256) {
+        return addressToAmountFunded[msg.sender];
     }
 
     function getPrice() public view returns(uint256) {
