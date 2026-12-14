@@ -24,6 +24,19 @@
 				"type": "function"
 			},
 			{
+				"inputs": [],
+				"name": "contractFavoriteNumber",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [
 					{
 						"internalType": "string",
@@ -37,6 +50,19 @@
 						"internalType": "bool",
 						"name": "",
 						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getContractFavoriteNumber",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
 					}
 				],
 				"stateMutability": "view",
@@ -79,6 +105,19 @@
 				],
 				"stateMutability": "view",
 				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_contractFavoriteNumber",
+						"type": "uint256"
+					}
+				],
+				"name": "setContractFavoriteNumber",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
 			}
 		],
 		"devdoc": {
@@ -109,11 +148,11 @@
 	},
 	"sources": {
 		"SimpleStorage.sol": {
-			"keccak256": "0x036c5787d3ccf852216d13d5f210b819041c5e02f75fb70c2a79b896f8053361",
+			"keccak256": "0xc9817e383d682c89a77fab3e4f96f248e0ad5022e6415c5e0ce01177e7372aee",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://fc178bbd7f3f5364eeb1c44a2cf883b3852443d2ffd037efe06b25b806f2f366",
-				"dweb:/ipfs/QmZ5MPmZL6sJRGnbCaVFuvJrwC9rXHN198fcmNNCJD4166"
+				"bzz-raw://5b6716eb5a486eca76688161c774c4a741e45efec00d79ee7f6f52b554b23908",
+				"dweb:/ipfs/QmUhsX5gcqwFBYN3vqLKoU4D3zmYGBE7ouojHc1xv4Zkf6"
 			]
 		}
 	},

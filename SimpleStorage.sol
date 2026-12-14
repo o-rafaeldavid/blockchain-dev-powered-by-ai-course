@@ -2,6 +2,7 @@
 pragma solidity 0.8.18;
 
 contract SimpleStorage {
+    uint256 public contractFavoriteNumber;
     mapping(string => uint256) public nameToFavoriteNumber;
     mapping(string => bool) public exists;
     
@@ -14,4 +15,14 @@ contract SimpleStorage {
         require(exists[_name], "Person not found");
         return nameToFavoriteNumber[_name];
     }
+
+    function getContractFavoriteNumber() public view returns(uint256) {
+        return contractFavoriteNumber;
+    }
+
+    function setContractFavoriteNumber(uint256 _contractFavoriteNumber) public virtual {
+        contractFavoriteNumber = _contractFavoriteNumber;
+    }
+
+
 }

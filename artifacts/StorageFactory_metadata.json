@@ -128,11 +128,11 @@
 			]
 		},
 		"StorageFactory.sol": {
-			"keccak256": "0xb68288a3ed7aa73c80f784ea8ba13453665cb30b43da628986e7c1b57eab2399",
+			"keccak256": "0x6d57b12586b9f733dbacb5f6409145aca43b6bc8e13abe02f14071b0638ed841",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://c9f19639eb30f3e40b178b3ca10492ed1237032b977a1b2a6fd6ed4dce728d8f",
-				"dweb:/ipfs/Qmev2zFwpaufnP21W4KNUnnSM4BZs6UYr7b7TBjbS8KR2b"
+				"bzz-raw://40d42118015df9754670494ff6a6ab9d2f68be7e5f2460fe84f8c6b2fdb7c5ed",
+				"dweb:/ipfs/QmSZVjhSqHPTaDrD9yJ89kC2GbLnHhS6mJLiHvEPfvrcMe"
 			]
 		}
 	},

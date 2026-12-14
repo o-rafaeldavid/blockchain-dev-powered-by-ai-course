@@ -26,7 +26,6 @@ contract StorageFactory {
         string calldata _newSimpleStorageName
     ) public view returns(uint256){
         SimpleStorage mySimpleStorage = listSimpleStorage[_simpleStorageIndex];
-        
         return mySimpleStorage.getFavoriteByName(_newSimpleStorageName);
     }
 
