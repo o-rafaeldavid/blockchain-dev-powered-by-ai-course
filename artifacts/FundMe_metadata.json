@@ -12,6 +12,11 @@
 			},
 			{
 				"inputs": [],
+				"name": "NotOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [],
 				"name": "MINIMUM_USD",
 				"outputs": [
 					{
@@ -138,11 +143,11 @@
 			]
 		},
 		"Section 3/FundMe.sol": {
-			"keccak256": "0x6ef308d2ee482937ff6f57cbe2035675d4f0614f74b73540361bb20abadfbe27",
+			"keccak256": "0x139cf116e2583622ea439788a220310b8b4f851d8a8c710d4be640b000ad4b0f",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://2d3e1386ee9cbd9db63a5d49c76058ff99a25acdb83a231ff1e8f8281f4546bf",
-				"dweb:/ipfs/QmRc4C5XrufU1GqN5j7WmEauyUoizX9pot2LPrbxcdXk3q"
+				"bzz-raw://bd88d4f6b3db121ed59973dfbbb04e3cecb9fb14ea6ba67e26edce729b662cc1",
+				"dweb:/ipfs/QmQg1qJRaxVKYLRiamNkgyUMSjumVgjyMirwsniQkKuMh5"
 			]
 		},
 		"Section 3/PriceConverter.sol": {

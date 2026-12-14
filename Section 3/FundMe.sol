@@ -7,6 +7,8 @@ pragma solidity 0.8.18;
 
 import {PriceConverter} from "./PriceConverter.sol";
 
+error NotOwner();
+
 contract FundMe {
     using PriceConverter for uint256;
     uint256 public constant MINIMUM_USD = 1 * 1e16; // 1cent
@@ -60,7 +62,12 @@ contract FundMe {
     }
 
     modifier onlyOwner() {
-        require(msg.sender == i_owner, "Must be owner!");
+        // require(msg.sender == i_owner, "Must be owner!");
+        
+        // gas efficient
+        if(msg.sender != i_owner){
+            revert NotOwner();
+        }
         _;
     }
 }
