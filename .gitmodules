@@ -1,0 +1,3 @@
+[submodule "Foundry Fundamentals - Section 1, 2 and 3/lib/forge-std"]
+	path = Foundry Fundamentals - Section 1, 2 and 3/lib/forge-std
+	url = https://github.com/foundry-rs/forge-std
