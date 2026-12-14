@@ -5,22 +5,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.18;
 
-import {PriceConverter}from "./PriceConverter.sol";
+import {PriceConverter} from "./PriceConverter.sol";
 
 contract FundMe {
     using PriceConverter for uint256;
-    uint256 public minUsd = 1 * 1e16; // 1cent
+    uint256 public constant MINIMUM_USD = 1 * 1e16; // 1cent
     address[] public funders;
     mapping(address => uint256) public addressToAmountFunded;
 
-    address public owner;
+    address public immutable i_owner;
 
     constructor() {
-        owner = msg.sender;
+        i_owner = msg.sender;
     }
 
     function fund() public payable {
-        require(msg.value.getConversionRate() >= minUsd, "not enough ETH");
+        require(msg.value.getConversionRate() >= MINIMUM_USD, "not enough ETH");
         addressToAmountFunded[msg.sender] = addressToAmountFunded[msg.sender] + msg.value;
         funders.push(msg.sender);
 
@@ -60,7 +60,7 @@ contract FundMe {
     }
 
     modifier onlyOwner() {
-        require(msg.sender == owner, "Must be owner!");
+        require(msg.sender == i_owner, "Must be owner!");
         _;
     }
 }
