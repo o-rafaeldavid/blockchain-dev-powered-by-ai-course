@@ -7,8 +7,13 @@
       }
     }
   },
-  "SimpleStorage.sol": {
+  "StorageFactory.sol": {
+    "./SimpleStorage.sol": "SimpleStorage.sol",
     "__sources__": {
+      "StorageFactory.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\nimport \"./SimpleStorage.sol\";\r\n\r\ncontract StorageFactory {\r\n    SimpleStorage public simpleStorage;\r\n\r\n    function createSimpleStorageContract() public {\r\n        simpleStorage = new SimpleStorage();\r\n    }\r\n}",
+        "file": "StorageFactory.sol"
+      },
       "SimpleStorage.sol": {
         "content": "// SPDX-License-Identifier: MIT\r\npragma solidity 0.8.18;\r\n\r\ncontract SimpleStorage {\r\n    mapping(string => uint256) public nameToFavoriteNumber;\r\n\r\n    \r\n    function addPerson(string calldata _name, uint256 _favoriteNumber) public {\r\n        nameToFavoriteNumber[_name] = _favoriteNumber;\r\n    }\r\n}",
         "file": "SimpleStorage.sol"
