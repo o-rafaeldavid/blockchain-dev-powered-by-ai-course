@@ -33,11 +33,11 @@
 	},
 	"sources": {
 		"Section 3/PriceConverter.sol": {
-			"keccak256": "0x3722a71cdb6d99fde6dcd8b972f85194423a7948c42d4a1733e75f5ca5a937f9",
+			"keccak256": "0x2ceda58445318e5dbc612cabb8a49686b60876545d5d67804fe50a5f8f11198f",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://29f4b322f2a89423fb307b8ee4143efae52daca37a62b27d09b11cc768654c2a",
-				"dweb:/ipfs/QmScY4qA2nv95fMuv1gy2Z2XPxCu5pwA1drrT27yox5G4x"
+				"bzz-raw://b81733a32908146fcc7462eeffa67910920cda01b147f8ae45e67bec023b1f51",
+				"dweb:/ipfs/QmWVZXCFBZXwPZztXzakUjZUpC2nzRP1JvXSAPFhGxoY84"
 			]
 		}
 	},
