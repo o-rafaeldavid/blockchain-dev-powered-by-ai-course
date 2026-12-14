@@ -16,6 +16,10 @@
 				"type": "error"
 			},
 			{
+				"stateMutability": "payable",
+				"type": "fallback"
+			},
+			{
 				"inputs": [],
 				"name": "MINIMUM_USD",
 				"outputs": [
@@ -105,6 +109,10 @@
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
 			}
 		],
 		"devdoc": {
@@ -143,11 +151,11 @@
 			]
 		},
 		"Section 3/FundMe.sol": {
-			"keccak256": "0x139cf116e2583622ea439788a220310b8b4f851d8a8c710d4be640b000ad4b0f",
+			"keccak256": "0xfd919e371817ec285919c6b7b280333218403a288ae2f527014cc24db8891ead",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://bd88d4f6b3db121ed59973dfbbb04e3cecb9fb14ea6ba67e26edce729b662cc1",
-				"dweb:/ipfs/QmQg1qJRaxVKYLRiamNkgyUMSjumVgjyMirwsniQkKuMh5"
+				"bzz-raw://6885c531af861144de235760f908aaceaa02735430d8f9c8b322624519458972",
+				"dweb:/ipfs/QmQHvkt3qkX9QXdFx7qogTTune1sioxBnjMafgquhWmsR8"
 			]
 		},
 		"Section 3/PriceConverter.sol": {
