@@ -2,27 +2,29 @@
 pragma solidity ^0.8.18;
 import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol";
 
-library PriceConverter {
-    function getPrice() public view returns (uint256) {
-        AggregatorV3Interface priceFeed = AggregatorV3Interface(
-            0x694AA1769357215DE4FAC081bf1f309aDC325306
-        );
-        (, int256 answer, , , ) = priceFeed.latestRoundData();
+abstract contract PriceConverter {
+    AggregatorV3Interface internal s_priceFeed;
+
+    constructor(address priceFeed) {
+        _setPriceFeed(priceFeed);
+    }
+
+    function getPrice() internal view returns (uint256) {
+        (, int256 answer, , , ) = s_priceFeed.latestRoundData();
         return uint256(answer * 1e10);
     }
 
     function getConversionRate(
         uint256 ethAmount
     ) internal view returns (uint256) {
-        uint256 ethPrice = getPrice();
-        uint256 ethAmountInUSD = (ethPrice * ethAmount) / 1e18;
-
-        return ethAmountInUSD;
+        return (getPrice() * ethAmount) / 1e18;
     }
 
-    function getVersion() internal view returns (uint256) {
-        return
-            AggregatorV3Interface(0x694AA1769357215DE4FAC081bf1f309aDC325306)
-                .version();
+    function getVersion() public view returns (uint256) {
+        return s_priceFeed.version();
+    }
+
+    function _setPriceFeed(address priceFeed) internal {
+        s_priceFeed = AggregatorV3Interface(priceFeed);
     }
 }

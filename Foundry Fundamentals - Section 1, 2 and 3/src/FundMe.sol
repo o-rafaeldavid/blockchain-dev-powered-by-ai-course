@@ -6,23 +6,24 @@
 pragma solidity ^0.8.18;
 
 import {PriceConverter} from "./PriceConverter.sol";
+import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol";
 
 error FundMe_NotOwner();
 
-contract FundMe {
-    using PriceConverter for uint256;
+contract FundMe is PriceConverter {
     uint256 public constant MINIMUM_USD = 1 * 1e16; // 1cent
     address[] public funders;
     mapping(address => uint256) public addressToAmountFunded;
 
     address public immutable i_owner;
 
-    constructor() {
+    constructor(address priceFeed) {
         i_owner = msg.sender;
+        i_priceFeed = AggregatorV3Interface(priceFeed);
     }
 
     function fund() public payable {
-        require(msg.value.getConversionRate() >= MINIMUM_USD, "not enough ETH");
+        require(getConversionRate(msg.value) >= MINIMUM_USD, "not enough ETH");
         addressToAmountFunded[msg.sender] =
             addressToAmountFunded[msg.sender] +
             msg.value;
@@ -68,7 +69,11 @@ contract FundMe {
     }
 
     function getVersion() public view returns (uint256) {
-        return PriceConverter.getVersion();
+        return s_priceFeed.getVersion();
+    }
+
+    function setPriceFeed(address priceFeed) public onlyOwner {
+        return s_priceFeed.setPriceFeed(priceFeed);
     }
 
     modifier onlyOwner() {
