@@ -17,9 +17,9 @@ contract FundMe is PriceConverter {
 
     address public immutable i_owner;
 
-    constructor(address priceFeed) {
+    constructor(address priceFeed) PriceConverter(priceFeed) {
         i_owner = msg.sender;
-        i_priceFeed = AggregatorV3Interface(priceFeed);
+        s_priceFeed = AggregatorV3Interface(priceFeed);
     }
 
     function fund() public payable {
