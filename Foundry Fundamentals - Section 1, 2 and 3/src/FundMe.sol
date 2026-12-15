@@ -67,6 +67,10 @@ contract FundMe {
         return addressToAmountFunded[msg.sender];
     }
 
+    function getVersion() public view returns (uint256) {
+        return PriceConverter.getVersion();
+    }
+
     modifier onlyOwner() {
         // require(msg.sender == i_owner, "Must be owner!");
 

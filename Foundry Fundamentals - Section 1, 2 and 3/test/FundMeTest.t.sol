@@ -18,4 +18,12 @@ contract FundMeTest is Test {
     function testOwnerIsMsgSender() public {
         assertEq(fundMe.i_owner(), address(this));
     }
+
+    function testPriceFeedVersion() public {
+        // be aware that this test will fail if is not on Sepolia testnet,
+        // since the price feed address is hardcoded in the contract
+        // and if the price feed address changes in the future
+        uint256 version = fundMe.getVersion();
+        assertEq(version, 4);
+    }
 }
