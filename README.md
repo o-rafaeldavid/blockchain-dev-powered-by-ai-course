@@ -4,7 +4,8 @@ This repository contains the code I wrote while following the blockchain and sma
 
 Everything here is material I learned in the course. I wrote the exercises myself while following along with the lessons.
 
-- 🎥 **Course (YouTube):** https://www.youtube.com/watch?v=umepbfKp5rI
+- 🎥 **Course, Sections 0 to 6 (YouTube):** https://www.youtube.com/watch?v=umepbfKp5rI
+- 🎥 **Course, Sections 7 to 11 (YouTube):** https://www.youtube.com/watch?v=sas02qSFZ74
 - 📦 **Official course repository:** https://github.com/Cyfrin/foundry-full-course-cu
 - 🎓 **Cyfrin Updraft:** https://updraft.cyfrin.io
 
