@@ -68,14 +68,6 @@ contract FundMe is PriceConverter {
         return addressToAmountFunded[msg.sender];
     }
 
-    function getVersion() public view returns (uint256) {
-        return s_priceFeed.getVersion();
-    }
-
-    function setPriceFeed(address priceFeed) public onlyOwner {
-        return s_priceFeed.setPriceFeed(priceFeed);
-    }
-
     modifier onlyOwner() {
         // require(msg.sender == i_owner, "Must be owner!");
 
