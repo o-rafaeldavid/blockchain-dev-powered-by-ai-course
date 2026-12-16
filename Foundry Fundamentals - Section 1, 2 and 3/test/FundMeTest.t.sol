@@ -10,6 +10,7 @@ contract FundMeTest is Test {
     address private USER = makeAddr("user");
     uint256 constant SEND_VALUE = 0.1 ether;
     uint256 constant STARTING_BALANCE = 10 ether;
+    uint256 constant GAS_PRICE = 1;
 
     function setUp() external {
         DeployFundMe deployFundMe = new DeployFundMe();
@@ -68,8 +69,13 @@ contract FundMeTest is Test {
         uint256 startingFundMeBalance = address(fundMe).balance;
 
         // Act
+        /* uint256 gasStart = gasleft();
+            vm.txGasPrice(GAS_PRICE); */
         vm.prank(fundMe.getOwner());
         fundMe.withdrawAll();
+        /* uint256 gasEnd = gasleft();
+            uint256 gasUsed = (gasStart - gasEnd) * tx.gasprice;
+            console.log("Gas used:", gasUsed); */
 
         // Assert
         uint256 endingOwnerBalance = fundMe.getOwner().balance;
@@ -97,6 +103,32 @@ contract FundMeTest is Test {
         // Act
         vm.startPrank(fundMe.getOwner());
         fundMe.withdrawAll();
+        vm.stopPrank();
+
+        // Assert
+        assert(address(fundMe).balance == 0);
+        assert(
+            startingFundMeBalance + startingOwnerBalance ==
+                fundMe.getOwner().balance
+        );
+    }
+
+    function testCheaperWithdrawFromMultipleFunders() public funded {
+        uint256 numberOfFunders = 10;
+        uint256 startingFunderIndex = 1;
+        for (uint256 i = startingFunderIndex; i < numberOfFunders; i++) {
+            // Arrange
+            address funder = address(uint160(i));
+            hoax(funder, SEND_VALUE); // prank + deal
+            fundMe.fund{value: SEND_VALUE}();
+        }
+
+        uint256 startingOwnerBalance = fundMe.getOwner().balance;
+        uint256 startingFundMeBalance = address(fundMe).balance;
+
+        // Act
+        vm.startPrank(fundMe.getOwner());
+        fundMe.cheaperWithdrawAll();
         vm.stopPrank();
 
         // Assert
