@@ -15,7 +15,7 @@ contract FundMe is PriceConverter {
     address[] private s_funders;
     mapping(address => uint256) private s_addressToAmountFunded;
 
-    address public immutable i_owner;
+    address private immutable i_owner;
 
     constructor(address priceFeed) PriceConverter(priceFeed) {
         i_owner = msg.sender;
@@ -76,6 +76,10 @@ contract FundMe is PriceConverter {
 
     function getFunder(uint256 index) public view returns (address) {
         return s_funders[index];
+    }
+
+    function getOwner() public view returns (address) {
+        return i_owner;
     }
 
     modifier onlyOwner() {
