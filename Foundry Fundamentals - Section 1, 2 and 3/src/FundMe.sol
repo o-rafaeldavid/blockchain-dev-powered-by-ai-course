@@ -12,8 +12,8 @@ error FundMe_NotOwner();
 
 contract FundMe is PriceConverter {
     uint256 public constant MINIMUM_USD = 1 * 1e16; // 1cent
-    address[] public funders;
-    mapping(address => uint256) public addressToAmountFunded;
+    address[] private s_funders;
+    mapping(address => uint256) private s_addressToAmountFunded;
 
     address public immutable i_owner;
 
@@ -24,10 +24,10 @@ contract FundMe is PriceConverter {
 
     function fund() public payable {
         require(getConversionRate(msg.value) >= MINIMUM_USD, "not enough ETH");
-        addressToAmountFunded[msg.sender] =
-            addressToAmountFunded[msg.sender] +
+        s_addressToAmountFunded[msg.sender] =
+            s_addressToAmountFunded[msg.sender] +
             msg.value;
-        funders.push(msg.sender);
+        s_funders.push(msg.sender);
 
         // on revert: undo any actions that have been dun preveosly,
         // and send remaining gas back
@@ -36,14 +36,14 @@ contract FundMe is PriceConverter {
     function withdrawAll() public onlyOwner {
         for (
             uint256 funderIndex = 0;
-            funderIndex < funders.length;
+            funderIndex < s_funders.length;
             funderIndex++
         ) {
-            address funder = funders[funderIndex];
-            addressToAmountFunded[funder] = 0;
+            address funder = s_funders[funderIndex];
+            s_addressToAmountFunded[funder] = 0;
         }
 
-        funders = new address[](0);
+        s_funders = new address[](0);
 
         // transfer
         // ~2300 gas | on error: throws error
@@ -65,7 +65,17 @@ contract FundMe is PriceConverter {
     }
 
     function getDeposited() public view returns (uint256) {
-        return addressToAmountFunded[msg.sender];
+        return s_addressToAmountFunded[msg.sender];
+    }
+
+    function getAddressToAmountFunded(
+        address funder
+    ) public view returns (uint256) {
+        return s_addressToAmountFunded[funder];
+    }
+
+    function getFunder(uint256 index) public view returns (address) {
+        return s_funders[index];
     }
 
     modifier onlyOwner() {
