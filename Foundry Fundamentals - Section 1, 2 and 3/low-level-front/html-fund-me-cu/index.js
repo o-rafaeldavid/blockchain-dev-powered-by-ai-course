@@ -14,6 +14,31 @@ async function connect() {
   if (typeof window.ethereum !== "undefined") {
     try {
       await ethereum.request({ method: "eth_requestAccounts" })
+
+      const chainId = await ethereum.request({ method: "eth_chainId" })
+      console.log("Chain:", parseInt(chainId, 16))
+
+      if (chainId !== "0x7a69") {
+        try {
+          await ethereum.request({
+            method: "wallet_switchEthereumChain",
+            params: [{ chainId: "0x7a69" }],
+          })
+        } catch (err) {
+          if (err.code === 4902) { // rede ainda não existe no MetaMask
+            await ethereum.request({
+              method: "wallet_addEthereumChain",
+              params: [{
+                chainId: "0x7a69",
+                chainName: "Anvil",
+                rpcUrls: ["http://127.0.0.1:8545"],
+                nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 },
+              }],
+            })
+          }
+        }
+      }
+
       connectButton.innerHTML = "Connected"
       const accounts = await ethereum.request({ method: "eth_accounts" })
       console.log(accounts)
@@ -34,7 +59,7 @@ async function withdraw() {
     const contract = new ethers.Contract(contractAddress, abi, signer)
     try {
       console.log("Processing transaction...")
-      const transactionResponse = await contract.withdraw()
+      const transactionResponse = await contract.withdrawAll()
       await transactionResponse.wait(1)
       console.log("Done!")
     } catch (error) {
