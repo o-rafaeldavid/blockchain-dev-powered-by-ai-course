@@ -17,3 +17,5 @@ docs/
 # Dotenv file
 .env
 !.env.example
+
+broadcast/
