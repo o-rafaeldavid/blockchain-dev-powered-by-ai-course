@@ -1,3 +1,5 @@
+// Checks-Effects-Interactions (CEI) Design Pattern
+
 // Layout of Contract:
 // version
 // imports
@@ -32,8 +34,19 @@ import {VRFConsumerBaseV2Plus} from "@chainlink/contracts/src/v0.8/vrf/dev/VRFCo
  * @dev Implements Chainlink VRF2.5 (not VRF2 as in the course because it was discontinued)
  */
 contract Raffle is VRFConsumerBaseV2Plus {
+    /* Errors */
     error Raffle__NotEnoughETHSent();
+    error Raffle__TransferFailed();
+    error Raffle__RaffleNotOpen();
 
+    /* Type Declarations */
+    enum RaffleState {
+        OPEN, // 0
+        CALCULATING // 1
+        // 2
+    };
+
+    /* State Variables */
     uint256 private constant REQUEST_CONFIRMATIONS = 3;
     uint256 private constant NUM_WORDS = 1; // just one (one winner)
 
@@ -46,8 +59,11 @@ contract Raffle is VRFConsumerBaseV2Plus {
 
     address payable[] private s_players;
     uint256 private s_lastTimeStamp;
+    address private s_recentWinner;
+    RaffleState private s_raffleState;
 
     event EnteredRaffle(address indexed player);
+    event WinnerPicked(address indexed winner);
 
     constructor(
         uint256 entranceFee,
@@ -63,6 +79,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
         i_gasLane = gasLane;
         i_subscriptionId = subscriptionId;
         i_callbackGasLimit = callbackGasLimit;
+        s_raffleState = RaffleState.OPEN;
 
         s_lastTimeStamp = block.timestamp;
     }
@@ -70,6 +87,10 @@ contract Raffle is VRFConsumerBaseV2Plus {
     function enterRaffle() external payable {
         if (msg.value < i_entranceFee) {
             revert Raffle__NotEnoughETHSent();
+        }
+
+        if(s_raffleState != RaffleState.OPEN) {
+            revert(Raffle__RaffleNotOpen());
         }
 
         s_players.push(payable(msg.sender));
@@ -84,6 +105,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
             revert();
         }
 
+        s_raffleState = RaffleState.CALCULATING;
         uint256 requestId = i_vrfCoordinator.requestRandomWords(
             i_gasLane,
             i_subscriptionId,
@@ -103,6 +125,26 @@ contract Raffle is VRFConsumerBaseV2Plus {
                 address(i_vrfCoordinator)
             );
         }
+
+        // HOW TO PICK A WINNER
+        // s_players = x
+        // rng = 28398457298
+        // 28398457298 % x = y : 0 <= y <= x-1
+        // y is the index of the winner
+
+        uint256 indexed winnerIndex = randomWords[0] % s_players.length;
+        address payable winner = s_players[winnerIndex];
+        s_recentWinner = winner;
+        s_raffleState = RaffleState.OPEN;
+
+        s_players = new address payable[](0);
+        s_lastTimeStamp = block.timestamp;
+
+        (bool success,) s_recentWinner.call{value: address(this).balance}("");
+        if(!success) {
+            revert(Raffle__TransferFailed());
+        }
+        emit WinnerPicked(winner);
     }
 
     function getEntranceFee() public view returns (uint256) {
