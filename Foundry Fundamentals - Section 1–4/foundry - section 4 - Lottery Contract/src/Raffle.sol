@@ -23,6 +23,7 @@
 pragma solidity ^0.8.20;
 
 import {VRFCoordinatorV2_5} from "@chainlink/contracts/src/v0.8/vrf/dev/VRFCoordinatorV2_5.sol";
+import {VRFConsumerBaseV2Plus} from "@chainlink/contracts/src/v0.8/vrf/dev/VRFConsumerBaseV2Plus.sol";
 
 /**
  * @title A sample Raffle Contract
@@ -30,7 +31,7 @@ import {VRFCoordinatorV2_5} from "@chainlink/contracts/src/v0.8/vrf/dev/VRFCoord
  * @notice This contract is for creating a simple raffle
  * @dev Implements Chainlink VRF2.5 (not VRF2 as in the course because it was discontinued)
  */
-contract Raffle {
+contract Raffle is VRFConsumerBaseV2Plus {
     error Raffle__NotEnoughETHSent();
 
     uint256 private constant REQUEST_CONFIRMATIONS = 3;
@@ -55,7 +56,7 @@ contract Raffle {
         bytes32 gasLane,
         uint64 subscriptionId,
         uint32 callbackGasLimit
-    ) {
+    ) VRFConsumerBaseV2Plus(vrfCoordinator) {
         i_entranceFee = entranceFee;
         i_interval = interval;
         i_vrfCoordinator = VRFCoordinatorV2_5(vrfCoordinator);
@@ -90,6 +91,18 @@ contract Raffle {
             i_callbackGasLimit,
             NUM_WORDS
         );
+    }
+
+    function fullfillRandomWords(
+        uint256 requestId,
+        uint256[] memory randomWords
+    ) internal override {
+        if (msg.sender != address(i_vrfCoordinator)) {
+            revert OnlyCoordinatorCanFulfill(
+                msg.sender,
+                address(i_vrfCoordinator)
+            );
+        }
     }
 
     function getEntranceFee() public view returns (uint256) {
