@@ -33,6 +33,20 @@ The folder names match the sections in the [official repository](https://github.
 - Deployment to **Sepolia** and contract verification on Etherscan:
   [`0x594b5b54570ee06836cf6f0b35ee400a1e642971`](https://sepolia.etherscan.io/address/0x594b5b54570ee06836cf6f0b35ee400a1e642971)
 
+### `Foundry Fundamentals - Section 1, 2 and 3/low-level-front/html-fund-me-cu/` (sample front-end)
+A minimal front-end for the `FundMe` contract, written in plain HTML and JavaScript with [ethers v6](https://docs.ethers.org/v6/). It has no framework and no build step.
+
+**This is not my code.** It is the sample front-end used in the course, taken from Cyfrin's repository: https://github.com/Cyfrin/html-fund-me-cu. I keep it here because it shows, in a few lines, how a website talks to a smart contract. That makes it useful for anyone learning how contract interaction is built:
+
+- **`index.js`**: connects to MetaMask (`eth_requestAccounts`), creates an `ethers.BrowserProvider` and a `signer`, and calls the contract through `new ethers.Contract(address, abi, signer)`. It covers `fund` (sending ETH with `value`), `withdraw` and reading the contract balance.
+- **`constants.js`**: the contract address and ABI. This is the only file I changed: the ABI is generated from my own `FundMe` build (`forge inspect FundMe abi --json`), and the address is my local Anvil deployment.
+- **`index.html`**: the buttons and the input field.
+
+To try it locally:
+1. Start `anvil` and deploy `FundMe` (`make deploy` in `foundry/`).
+2. Point MetaMask to the Anvil network (`http://127.0.0.1:8545`, chain ID `31337`) and import one of Anvil's test accounts.
+3. Serve the folder over HTTP, for example with `python -m http.server` or the VS Code Live Server extension. Opening `index.html` directly with `file://` does not work, because the page uses ES modules.
+
 ### `skills/solidity-gas-optimization/`
 Notes and references on gas optimization techniques in Solidity.
 
