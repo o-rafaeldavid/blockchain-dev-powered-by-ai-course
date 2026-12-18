@@ -10,3 +10,6 @@
 [submodule "Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/lib/forge-std"]
 	path = Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/lib/forge-std
 	url = https://github.com/foundry-rs/forge-std
+[submodule "Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/lib/chainlink-evm"]
+	path = Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/lib/chainlink-evm
+	url = https://github.com/smartcontractkit/chainlink-evm
