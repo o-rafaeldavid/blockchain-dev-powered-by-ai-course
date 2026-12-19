@@ -38,13 +38,18 @@ contract Raffle is VRFConsumerBaseV2Plus {
     error Raffle__NotEnoughETHSent();
     error Raffle__TransferFailed();
     error Raffle__RaffleNotOpen();
+    error Raffle_UpkeepNotNeeded(
+        uint256 currentBalance,
+        uint256 numPlayers,
+        uint256 raffleState
+    );
 
     /* Type Declarations */
     enum RaffleState {
         OPEN, // 0
         CALCULATING // 1
         // 2
-    };
+    }
 
     /* State Variables */
     uint256 private constant REQUEST_CONFIRMATIONS = 3;
@@ -89,20 +94,57 @@ contract Raffle is VRFConsumerBaseV2Plus {
             revert Raffle__NotEnoughETHSent();
         }
 
-        if(s_raffleState != RaffleState.OPEN) {
-            revert(Raffle__RaffleNotOpen());
+        if (s_raffleState != RaffleState.OPEN) {
+            revert Raffle__RaffleNotOpen();
         }
 
         s_players.push(payable(msg.sender));
         emit EnteredRaffle(msg.sender);
     }
 
-    // 1. Get a random number
-    // 2. Use that number to pick a winner (index of array)
-    // 3. Send the money to the winner
-    function pickWinner() public {
-        if ((block.timestamp - s_lastTimeStamp) < i_interval) {
-            revert();
+    // obs: we will ignore AutomationCompatibleInterface interface, so no overwrite
+    /**
+     * @dev Function that will be used on Chainlink CRE.
+     * @dev Is the old convention for Chainlink Automation,
+     * @dev which is now deprecated by Chainlink CRE.
+     * @dev Should return true when:
+     * @dev 1. The time interval has passed between raffle runs
+     * @dev 2. The raffle is in an OPEN state
+     * @dev The contract has ETH (aka players)
+     * @dev (Implicit) The subscription is funded with LINK
+     * @param null
+     * @return upkeepNeeded
+     *
+     * @dev `checkData` and `performData` are no longer needed here (can be removed).
+     * @dev This is just by convention, the old Chainlink Automation used it and
+     * @dev we still were needed to declare it on params and return
+     */
+    function checkUpkeep(
+        bytes memory /* checkData */
+    ) public view returns (bool upkeepNeeded, bytes memory /* performData */) {
+        bool timeHasPassed = (block.timestamp - s_lastTimeStamp) < i_interval;
+        bool isOpen = RaffleState.OPEN == s_raffleState;
+        bool hasBalance = address(this).balance > 0;
+        bool hasPlayers = s_players.length > 0;
+        upkeepNeeded = (timeHasPassed && isOpen && hasBalance && hasPlayers);
+        return (upkeepNeeded, "0x0");
+    }
+
+    /**
+     *
+     * @param null
+     * @dev `performData` is no longer needed here (can be removed).
+     * @dev This is just by convention, the old Chainlink Automation used it and
+     * @dev we still were needed to declare it on params and return
+     */
+    function performUpkeep(bytes calldata /* performData */) external {
+        bool upkeepNeeded = checkUpkeep("");
+        if (!upkeepNeeded) {
+            revert Raffle_UpkeepNotNeeded(
+                address(this).balance,
+                s_players.length,
+                uint256(s_raffleState)
+            );
         }
 
         s_raffleState = RaffleState.CALCULATING;
@@ -116,7 +158,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
     }
 
     function fullfillRandomWords(
-        uint256 requestId,
+        uint256 /* requestId */,
         uint256[] memory randomWords
     ) internal override {
         if (msg.sender != address(i_vrfCoordinator)) {
@@ -132,7 +174,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
         // 28398457298 % x = y : 0 <= y <= x-1
         // y is the index of the winner
 
-        uint256 indexed winnerIndex = randomWords[0] % s_players.length;
+        uint256 winnerIndex = randomWords[0] % s_players.length;
         address payable winner = s_players[winnerIndex];
         s_recentWinner = winner;
         s_raffleState = RaffleState.OPEN;
@@ -140,9 +182,11 @@ contract Raffle is VRFConsumerBaseV2Plus {
         s_players = new address payable[](0);
         s_lastTimeStamp = block.timestamp;
 
-        (bool success,) s_recentWinner.call{value: address(this).balance}("");
-        if(!success) {
-            revert(Raffle__TransferFailed());
+        (bool success, ) = s_recentWinner.call{value: address(this).balance}(
+            ""
+        );
+        if (!success) {
+            revert Raffle__TransferFailed();
         }
         emit WinnerPicked(winner);
     }
