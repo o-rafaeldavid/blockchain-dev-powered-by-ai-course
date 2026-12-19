@@ -47,6 +47,14 @@ To try it locally:
 2. Point MetaMask to the Anvil network (`http://127.0.0.1:8545`, chain ID `31337`) and import one of Anvil's test accounts.
 3. Serve the folder over HTTP, for example with `python -m http.server` or the VS Code Live Server extension. Opening `index.html` directly with `file://` does not work, because the page uses ES modules.
 
+### `Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/chainlink-cre/` (not covered in the course)
+The course uses **Chainlink Automation** (formerly **Chainlink Keepers**) to trigger the raffle automatically. Chainlink has since [deprecated it](https://docs.chain.link/cre/reference/cla-migration-ts) and recommends the **Chainlink Runtime Environment (CRE)** as its replacement, so I had to learn CRE separately.
+
+With CRE, the schedule lives in a *workflow*: a small TypeScript (or Go) program that runs on Chainlink's network. The goal here is a workflow with a cron trigger that runs the raffle. This is still in progress: for now the folder contains the practice workflow from the CRE tutorial.
+
+- 🎥 **CRE video I followed (YouTube):** https://www.youtube.com/watch?v=6NBWcITo7l4
+- 📖 **CRE documentation:** https://docs.chain.link/cre
+
 ### `skills/solidity-gas-optimization/`
 Notes and references on gas optimization techniques in Solidity.
 
