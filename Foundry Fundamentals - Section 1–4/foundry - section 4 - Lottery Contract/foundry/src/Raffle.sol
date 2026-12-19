@@ -24,8 +24,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.19;
 
-import {VRFCoordinatorV2_5} from "@chainlink/contracts/src/v0.8/vrf/dev/VRFCoordinatorV2_5.sol";
 import {VRFConsumerBaseV2Plus} from "@chainlink/contracts/src/v0.8/vrf/dev/VRFConsumerBaseV2Plus.sol";
+import {VRFV2PlusClient} from "@chainlink/contracts/src/v0.8/vrf/dev/libraries/VRFV2PlusClient.sol";
 
 /**
  * @title A sample Raffle Contract
@@ -52,14 +52,13 @@ contract Raffle is VRFConsumerBaseV2Plus {
     }
 
     /* State Variables */
-    uint256 private constant REQUEST_CONFIRMATIONS = 3;
-    uint256 private constant NUM_WORDS = 1; // just one (one winner)
+    uint16 private constant REQUEST_CONFIRMATIONS = 3;
+    uint32 private constant NUM_WORDS = 1; // just one (one winner)
 
     uint256 private immutable i_entranceFee;
     uint256 private immutable i_interval; // @dev Duration of the lottery in seconds
-    VRFCoordinatorV2_5 private immutable i_vrfCoordinator;
     bytes32 private immutable i_gasLane;
-    uint64 private immutable i_subscriptionId;
+    uint256 private immutable i_subscriptionId;
     uint32 private immutable i_callbackGasLimit;
 
     address payable[] private s_players;
@@ -75,12 +74,11 @@ contract Raffle is VRFConsumerBaseV2Plus {
         uint256 interval,
         address vrfCoordinator,
         bytes32 gasLane,
-        uint64 subscriptionId,
+        uint256 subscriptionId,
         uint32 callbackGasLimit
     ) VRFConsumerBaseV2Plus(vrfCoordinator) {
         i_entranceFee = entranceFee;
         i_interval = interval;
-        i_vrfCoordinator = VRFCoordinatorV2_5(vrfCoordinator);
         i_gasLane = gasLane;
         i_subscriptionId = subscriptionId;
         i_callbackGasLimit = callbackGasLimit;
@@ -112,8 +110,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
      * @dev 2. The raffle is in an OPEN state
      * @dev The contract has ETH (aka players)
      * @dev (Implicit) The subscription is funded with LINK
-     * @param null
-     * @return upkeepNeeded
+     * @return upkeepNeeded true when a winner can be picked
      *
      * @dev `checkData` and `performData` are no longer needed here (can be removed).
      * @dev This is just by convention, the old Chainlink Automation used it and
@@ -122,23 +119,21 @@ contract Raffle is VRFConsumerBaseV2Plus {
     function checkUpkeep(
         bytes memory /* checkData */
     ) public view returns (bool upkeepNeeded, bytes memory /* performData */) {
-        bool timeHasPassed = (block.timestamp - s_lastTimeStamp) < i_interval;
+        bool timeHasPassed = (block.timestamp - s_lastTimeStamp) >= i_interval;
         bool isOpen = RaffleState.OPEN == s_raffleState;
         bool hasBalance = address(this).balance > 0;
         bool hasPlayers = s_players.length > 0;
         upkeepNeeded = (timeHasPassed && isOpen && hasBalance && hasPlayers);
-        return (upkeepNeeded, "0x0");
+        return (upkeepNeeded, "");
     }
 
     /**
-     *
-     * @param null
      * @dev `performData` is no longer needed here (can be removed).
      * @dev This is just by convention, the old Chainlink Automation used it and
      * @dev we still were needed to declare it on params and return
      */
     function performUpkeep(bytes calldata /* performData */) external {
-        bool upkeepNeeded = checkUpkeep("");
+        (bool upkeepNeeded, ) = checkUpkeep("");
         if (!upkeepNeeded) {
             revert Raffle_UpkeepNotNeeded(
                 address(this).balance,
@@ -148,26 +143,26 @@ contract Raffle is VRFConsumerBaseV2Plus {
         }
 
         s_raffleState = RaffleState.CALCULATING;
-        uint256 requestId = i_vrfCoordinator.requestRandomWords(
-            i_gasLane,
-            i_subscriptionId,
-            REQUEST_CONFIRMATIONS,
-            i_callbackGasLimit,
-            NUM_WORDS
+        // s_vrfCoordinator is inherited from VRFConsumerBaseV2Plus
+        s_vrfCoordinator.requestRandomWords(
+            VRFV2PlusClient.RandomWordsRequest({
+                keyHash: i_gasLane,
+                subId: i_subscriptionId,
+                requestConfirmations: REQUEST_CONFIRMATIONS,
+                callbackGasLimit: i_callbackGasLimit,
+                numWords: NUM_WORDS,
+                // nativePayment: false = pay in LINK, true = pay in ETH
+                extraArgs: VRFV2PlusClient._argsToBytes(
+                    VRFV2PlusClient.ExtraArgsV1({nativePayment: false})
+                )
+            })
         );
     }
 
-    function fullfillRandomWords(
+    function fulfillRandomWords(
         uint256 /* requestId */,
-        uint256[] memory randomWords
+        uint256[] calldata randomWords
     ) internal override {
-        if (msg.sender != address(i_vrfCoordinator)) {
-            revert OnlyCoordinatorCanFulfill(
-                msg.sender,
-                address(i_vrfCoordinator)
-            );
-        }
-
         // HOW TO PICK A WINNER
         // s_players = x
         // rng = 28398457298
@@ -193,5 +188,9 @@ contract Raffle is VRFConsumerBaseV2Plus {
 
     function getEntranceFee() public view returns (uint256) {
         return i_entranceFee;
+    }
+
+    function getRaffleState() external view returns (RaffleState) {
+        return s_raffleState;
     }
 }

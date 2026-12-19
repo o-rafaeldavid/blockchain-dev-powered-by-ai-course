@@ -13,9 +13,8 @@ contract DeployRaffle is Script {
             uint256 interval,
             address vrfCoordinator,
             bytes32 gasLane,
-            uint64 subscriptionId,
-            uint32 callbackGasLimit,
-
+            uint256 subscriptionId,
+            uint32 callbackGasLimit
         ) = helperConfig.activeNetworkConfig();
 
         vm.startBroadcast();

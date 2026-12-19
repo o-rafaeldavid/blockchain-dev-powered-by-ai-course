@@ -13,3 +13,6 @@
 [submodule "Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/lib/chainlink-evm"]
 	path = Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/lib/chainlink-evm
 	url = https://github.com/smartcontractkit/chainlink-evm
+[submodule "Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/openzeppelin-contracts"]
+	path = Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
