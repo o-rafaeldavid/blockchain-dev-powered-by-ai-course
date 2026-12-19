@@ -10,4 +10,11 @@ This code will create a proveably random smart contract lottery.
     1. And this will be done programatically
 3. Using Chainlink VRF & Automation
     1. Chainlink VRF -> Randomness
-    2. Chainlink Automation -> Time based trigger
+    2. Chainlink Automation (CRE) -> Time based trigger
+
+## Tests:
+1. Write some deploy scripts
+2. Write our tests
+    1. Work on a local chain
+    2. Forked Testnet
+    3. Forked Mainnet
