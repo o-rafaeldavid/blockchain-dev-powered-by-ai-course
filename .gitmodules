@@ -16,3 +16,6 @@
 [submodule "Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/openzeppelin-contracts"]
 	path = Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/openzeppelin-contracts
 	url = https://github.com/OpenZeppelin/openzeppelin-contracts
+[submodule "Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/solmate"]
+	path = Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/solmate
+	url = https://github.com/transmissions11/solmate

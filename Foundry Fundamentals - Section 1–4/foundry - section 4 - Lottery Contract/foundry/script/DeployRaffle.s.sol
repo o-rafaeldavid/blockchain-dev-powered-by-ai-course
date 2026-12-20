@@ -15,7 +15,8 @@ contract DeployRaffle is Script {
             address vrfCoordinator,
             bytes32 gasLane,
             uint256 subscriptionId,
-            uint32 callbackGasLimit
+            uint32 callbackGasLimit,
+
         ) = helperConfig.activeNetworkConfig();
 
         if (subscriptionId == 0) {
