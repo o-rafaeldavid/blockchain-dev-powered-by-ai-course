@@ -16,7 +16,7 @@ contract DeployRaffle is Script {
             bytes32 gasLane,
             uint256 subscriptionId,
             uint32 callbackGasLimit,
-
+            address link
         ) = helperConfig.activeNetworkConfig();
 
         if (subscriptionId == 0) {
