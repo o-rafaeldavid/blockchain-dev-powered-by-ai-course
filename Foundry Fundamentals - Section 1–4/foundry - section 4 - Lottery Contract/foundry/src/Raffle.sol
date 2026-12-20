@@ -68,6 +68,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
 
     event EnteredRaffle(address indexed player);
     event WinnerPicked(address indexed winner);
+    event RequestedRaffleWinner(uint256 indexed requestId);
 
     constructor(
         uint256 entranceFee,
@@ -144,7 +145,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
 
         s_raffleState = RaffleState.CALCULATING;
         // s_vrfCoordinator is inherited from VRFConsumerBaseV2Plus
-        s_vrfCoordinator.requestRandomWords(
+        uint256 requestId = s_vrfCoordinator.requestRandomWords(
             VRFV2PlusClient.RandomWordsRequest({
                 keyHash: i_gasLane,
                 subId: i_subscriptionId,
@@ -157,6 +158,10 @@ contract Raffle is VRFConsumerBaseV2Plus {
                 )
             })
         );
+        // this is redundant, since VRF Coordinator requestRandomWords
+        // already emits a event, but to make it easier to test
+        // we will emit one too
+        emit RequestedRaffleWinner(requestId);
     }
 
     function fulfillRandomWords(
@@ -196,5 +201,17 @@ contract Raffle is VRFConsumerBaseV2Plus {
 
     function getPlayer(uint256 indexOfPlayer) external view returns (address) {
         return s_players[indexOfPlayer];
+    }
+
+    function getPlayersLen() external view returns (uint256) {
+        return s_players.length;
+    }
+
+    function getRecentWinner() external view returns (address) {
+        return s_recentWinner;
+    }
+
+    function getLastTimestamp() external view returns (uint256) {
+        return s_lastTimeStamp;
     }
 }
