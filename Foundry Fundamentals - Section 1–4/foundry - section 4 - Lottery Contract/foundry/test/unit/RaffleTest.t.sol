@@ -7,6 +7,8 @@ import {Raffle} from "../../src/Raffle.sol";
 import {Test, console} from "forge-std/Test.sol";
 
 contract RaffleTest is Test {
+    event EnteredRaffle(address indexed player);
+
     Raffle raffle;
     HelperConfig helperConfig;
 
@@ -54,4 +56,35 @@ contract RaffleTest is Test {
         address playerRecorded = raffle.getPlayer(0);
         assert(playerRecorded == PLAYER);
     }
+
+    function testEmitsEventOnEnterance() public {
+        vm.prank(PLAYER);
+        /**
+         * Th topic0 is always checked by default:
+         * is the event by itself (EnteredRaffle(address indexed player)).
+         * Just indexed topics.
+         *
+         * vm.expectEmit(
+         *  bool checkTopic1,
+         *  bool checkTopic2,
+         *  bool checkTopic3,
+         *  bool checkData, (data / no indexed parameters)
+         *  address emitter, (optional)
+         * )
+         */
+        vm.expectEmit(true, false, false, false, address(raffle));
+        // event with the exact model of the emitted by Raffle
+        emit EnteredRaffle(PLAYER);
+        // real event emition
+        raffle.enterRaffle{value: entranceFee}();
+
+        /**
+         * OBS
+         * At these version (0.8.19) we cannot emit the real
+         * event, the one that belongs to another contract.
+         * So we declare a copy of it.
+         */
+    }
+
+    function testCantEnterWhenRaffleIsCalculating() public {}
 }
