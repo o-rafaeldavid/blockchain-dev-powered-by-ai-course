@@ -19,3 +19,6 @@
 [submodule "Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/solmate"]
 	path = Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/solmate
 	url = https://github.com/transmissions11/solmate
+[submodule "Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/foundry-devops"]
+	path = Foundry Fundamentals - Section 1–4/foundry - section 4 - Lottery Contract/foundry/lib/foundry-devops
+	url = https://github.com/Cyfrin/foundry-devops
