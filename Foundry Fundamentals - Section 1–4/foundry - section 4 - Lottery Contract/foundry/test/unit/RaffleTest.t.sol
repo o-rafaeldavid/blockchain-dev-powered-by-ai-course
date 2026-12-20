@@ -86,5 +86,19 @@ contract RaffleTest is Test {
          */
     }
 
-    function testCantEnterWhenRaffleIsCalculating() public {}
+    function testCantEnterWhenRaffleIsCalculating() public {
+        // first entrance
+        vm.prank(PLAYER);
+        raffle.enterRaffle{value: entranceFee}();
+
+        // time-travelling to when the raffle is closed and calculating
+        vm.warp(block.timestamp + interval + 1);
+        vm.roll(block.number + 1);
+        raffle.performUpkeep("");
+
+        // second try for entrance (will revert)
+        vm.expectRevert(Raffle.Raffle__RaffleNotOpen.selector);
+        vm.prank(PLAYER);
+        raffle.enterRaffle{value: entranceFee}();
+    }
 }
