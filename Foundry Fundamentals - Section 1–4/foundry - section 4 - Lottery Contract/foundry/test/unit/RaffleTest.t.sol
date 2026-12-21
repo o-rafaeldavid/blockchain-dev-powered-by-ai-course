@@ -139,7 +139,8 @@ contract RaffleTest is Test {
     }
 
     function testPerformUpkeepRevertsIfCheckUpkeepIsFalse() public {
-        uint256 currentBalance = 0;
+        // mutable: 0 on anvil, 0 or not on sepolia
+        uint256 currentBalance = address(raffle).balance;
         uint256 numPlayers = 0;
         uint256 raffleState = 0;
 
