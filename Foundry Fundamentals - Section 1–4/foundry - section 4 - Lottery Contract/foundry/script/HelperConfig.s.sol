@@ -14,6 +14,7 @@ contract HelperConfig is Script {
         uint256 subscriptionId;
         uint32 callbackGasLimit;
         address link;
+        uint256 deployerKey;
     }
 
     NetworkConfig public activeNetworkConfig;
@@ -26,7 +27,7 @@ contract HelperConfig is Script {
         }
     }
 
-    function getSepoliaEthConfig() public pure returns (NetworkConfig memory) {
+    function getSepoliaEthConfig() public view returns (NetworkConfig memory) {
         return
             /* 43138469917036724015357197647951566594798844262063011404773226028249776820721 */
             NetworkConfig({
@@ -36,7 +37,8 @@ contract HelperConfig is Script {
                 gasLane: 0x787d74caea10b2b357790d5b5247c2f63d1d91572a9846f780606e4d953677ae,
                 subscriptionId: 53191356692435858319902139816723245009192981295605586450133071230976857363080,
                 callbackGasLimit: 500_000,
-                link: 0x779877A7B0D9E8603169DdbD7836e478b4624789
+                link: 0x779877A7B0D9E8603169DdbD7836e478b4624789,
+                deployerKey: vm.envUint("SEPOLIA_PRIVATE_KEY")
             });
     }
 
@@ -67,7 +69,8 @@ contract HelperConfig is Script {
                 gasLane: 0x787d74caea10b2b357790d5b5247c2f63d1d91572a9846f780606e4d953677ae,
                 subscriptionId: 0,
                 callbackGasLimit: 500_000,
-                link: address(link)
+                link: address(link),
+                deployerKey: vm.envUint("PRIVATE_KEY")
             });
     }
 }
