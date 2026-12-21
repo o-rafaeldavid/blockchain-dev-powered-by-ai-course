@@ -175,6 +175,7 @@ contract RaffleTest is Test {
         assert(uint256(rState) == 1);
     }
 
+    // not the correct thing to do, but we will skip the Sepolia check
     modifier skipFork() {
         if (block.chainid != 31337) {
             return;
