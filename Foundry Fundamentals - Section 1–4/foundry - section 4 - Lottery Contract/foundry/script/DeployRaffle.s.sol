@@ -25,7 +25,8 @@ contract DeployRaffle is Script {
             CreateSubscription createSubscription = new CreateSubscription();
 
             subscriptionId = createSubscription.createSubscription(
-                vrfCoordinator
+                vrfCoordinator,
+                deployerKey
             );
 
             // fund it

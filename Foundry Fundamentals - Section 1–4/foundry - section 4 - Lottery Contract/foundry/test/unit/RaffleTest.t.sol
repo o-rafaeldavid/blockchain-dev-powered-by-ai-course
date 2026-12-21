@@ -174,10 +174,17 @@ contract RaffleTest is Test {
         assert(uint256(rState) == 1);
     }
 
+    modifier skipFork() {
+        if (block.chainid != 31337) {
+            return;
+        }
+        _;
+    }
+
     function testFulfillRandomWordsCanAfterPerformUpkeep(
         // fuzz test
         uint256 randomRequest
-    ) public raffleEnteredAndTimePassed {
+    ) public raffleEnteredAndTimePassed skipFork {
         // on V2 Mock (the used by the course) it reverts it with "nonexistent request" message
         /* vm.expectRevert("nonexistent request"); */
         vm.expectRevert(VRFCoordinatorV2_5Mock.InvalidRequest.selector);
@@ -190,6 +197,7 @@ contract RaffleTest is Test {
     function testFulFillRandomWordsPicksWinnerRestesAndSendsMoney()
         public
         raffleEnteredAndTimePassed
+        skipFork
     {
         // Arrange
         uint256 additionalEntrants = 5;
