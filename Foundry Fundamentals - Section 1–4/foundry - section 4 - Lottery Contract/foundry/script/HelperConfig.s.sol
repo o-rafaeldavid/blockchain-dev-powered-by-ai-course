@@ -2,7 +2,7 @@
 pragma solidity 0.8.19;
 
 import {Script} from "forge-std/Script.sol";
-import {VRFCoordinatorV2_5Mock} from "@chainlink/contracts/src/v0.8/vrf/mocks/VRFCoordinatorV2_5Mock.sol";
+import {LocalVRFCoordinatorV2_5Mock} from "../test/mocks/LocalVRFCoordinatorV2_5Mock.sol";
 import {LinkToken} from "../test/mocks/LinkToken.sol";
 
 contract HelperConfig is Script {
@@ -53,7 +53,7 @@ contract HelperConfig is Script {
         int256 weiPerUnitLink = 0.004 ether; // 1 LINK = 0.004 ETH
 
         vm.startBroadcast();
-        VRFCoordinatorV2_5Mock vrfCoordinator = new VRFCoordinatorV2_5Mock(
+        LocalVRFCoordinatorV2_5Mock vrfCoordinator = new LocalVRFCoordinatorV2_5Mock(
             baseFee,
             gasPrice,
             weiPerUnitLink
